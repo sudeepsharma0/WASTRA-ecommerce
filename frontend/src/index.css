@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #7b502e;
+  --color-brand-dark: #6a4426;
+  --color-cream: #f9f6f1;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  font-family: var(--font-body);
+  color: #000;
+}
