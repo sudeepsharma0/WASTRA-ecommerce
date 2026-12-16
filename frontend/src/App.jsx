@@ -1,12 +1,15 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./components/common/MainLayout";
+import AdminLayout from "./components/admin/AdminLayout";
 import Placeholder from "./pages/Placeholder";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 const page = (title) => <Placeholder title={title} />;
 
 export default function App() {
   return (
     <Routes>
+      {/* Customer side */}
       <Route element={<MainLayout />}>
         <Route path="/" element={page("Homepage")} />
         <Route path="/products" element={page("Product Listing")} />
@@ -25,10 +28,24 @@ export default function App() {
         <Route path="/seller/dashboard" element={page("Seller Dashboard")} />
       </Route>
 
+      {/* Admin login has its own page without the sidebar */}
       <Route path="/admin/login" element={page("Admin Login")} />
-      <Route path="/admin/dashboard" element={page("Admin Dashboard")} />
-      <Route path="/admin/sellers" element={page("Seller Applications")} />
-      <Route path="/admin/products" element={page("Product Moderation")} />
+
+      {/* Admin side: header + sidebar from AdminLayout */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="categories" element={page("Category Management")} />
+        <Route path="inventory" element={page("Inventory")} />
+        <Route path="orders" element={page("Orders")} />
+        <Route path="products" element={page("Product Moderation")} />
+        <Route path="customers" element={page("Customers")} />
+        <Route path="sellers" element={page("Seller Applications")} />
+        <Route path="profile" element={page("Admin Profile")} />
+        <Route path="notifications" element={page("Notifications")} />
+        <Route path="reports" element={page("Reports")} />
+        <Route path="settings" element={page("Settings")} />
+      </Route>
     </Routes>
   );
 }
