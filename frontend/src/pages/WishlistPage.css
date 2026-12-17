@@ -19,6 +19,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  align-items: stretch;
 }
 
 .wishlist-empty {
@@ -70,13 +71,32 @@
     gap: 12px;
   }
 }
+
 .wishlist-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  height: 100%;
+  min-width: 0;
+}
+
+.wishlist-item .product-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wishlist-item .product-image-wrapper {
+  flex-shrink: 0;
+}
+
+.wishlist-item .product-details {
+  flex: 1 1 auto;
 }
 
 .wishlist-remove {
+  margin-top: auto;
+  flex-shrink: 0;
   padding: 8px;
   border: 1px solid var(--color-border);
   border-radius: 4px;
