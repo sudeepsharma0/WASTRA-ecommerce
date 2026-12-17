@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
+/* Team theme (matches main). Tailwind classes such as bg-brand use these. */
 @theme {
-  --color-brand: #6b4226;
-  --color-brand-dark: #5a361f;
-  --color-cream: #faf8f5;
+  --color-brand: #7b502e;
+  --color-brand-dark: #6a4426;
+  --color-cream: #f9f6f1;
   --color-sand: #efe6da;
-  --font-heading: Georgia, serif;
-  --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
   --font-alt: system-ui, sans-serif;
 }
 
 :root {
-  /* WASTRA design tokens (brown theme from the UI/UX mockup).
-     Estimated from screenshots - replace with official values when available. */
-  --color-bg: #faf8f5;
+  /* Homepage and Wishlist tokens. Colours and font match the team theme above,
+     so keep these values in sync with @theme. */
+  --color-bg: #f9f6f1;
   --color-surface: #ffffff;
-  --color-primary: #6b4226;
-  --color-primary-dark: #5a361f;
+  --color-primary: #7b502e;
+  --color-primary-dark: #6a4426;
   --color-hero-bg: #efe6da;
   --color-text: #2b2118;
   --color-text-muted: #7a6e63;
@@ -24,7 +25,7 @@
   --color-danger: #d62828;
   --color-border: #e6ddd2;
 
-  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
   --container-width: 1200px;
 }
 
