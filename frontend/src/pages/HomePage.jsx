@@ -1,4 +1,3 @@
-
 import { products } from "../data/products";
 import { categories } from "../data/categories";
 import { useWishlist } from "../context/useWishlist";
@@ -16,6 +15,7 @@ function HomePage() {
   const featuredProducts = products.filter((p) => p.isFeatured);
   const newProducts = products.filter((p) => p.isNew);
   const trendingProducts = products.filter((p) => p.isTrending);
+  const bestSellerProducts = products.filter((p) => p.isBestSeller);
 
   return (
     <>
@@ -27,6 +27,14 @@ function HomePage() {
         id="trending-products"
         title="Trending Now"
         products={trendingProducts}
+        wishlistIds={wishlistIds}
+        onToggleWishlist={toggleWishlist}
+      />
+
+      <ProductSection
+        id="best-sellers"
+        title="Best Sellers"
+        products={bestSellerProducts}
         wishlistIds={wishlistIds}
         onToggleWishlist={toggleWishlist}
       />
