@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import "./ProductCard.css";
 // Shown if a product image fails to load. Built in, so it works offline.
 const FALLBACK_IMAGE =
@@ -49,7 +49,9 @@ function ProductCard({ product, isWishlisted, onToggleWishlist }) {
 
       <div className="product-details">
         <p className="product-category">{product.category}</p>
-        <h3>{product.name}</h3>
+        <h3>
+          <Link to={`/products/${product.id}`}>{product.name}</Link>
+        </h3>
 
         <div className="product-price">
           <span>Rs. {product.discountPrice}</span>
@@ -57,6 +59,9 @@ function ProductCard({ product, isWishlisted, onToggleWishlist }) {
         </div>
 
                 <p className="product-rating">{"\u2605"} {product.rating}</p>
+        <Link to={`/products/${product.id}`} className="product-view-details">
+          View Details
+        </Link>
       </div>
     </article>
   );

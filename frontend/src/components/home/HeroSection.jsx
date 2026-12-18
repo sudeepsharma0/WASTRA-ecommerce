@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./HeroSection.css";
 
 function HeroSection() {
@@ -11,9 +12,9 @@ function HeroSection() {
             Discover clothing, accessories and footwear from trusted sellers
             across Nepal.
           </p>
-          <a href="#featured-products" className="home-hero-button">
+          <Link to="/products" className="home-hero-button">
             Shop Now
-          </a>
+          </Link>
         </div>
 
         <div className="home-hero-image-wrapper">
