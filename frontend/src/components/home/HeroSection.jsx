@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./HeroSection.css";
+import heroImage from "../../assets/hero-banner.jpg";
 
 function HeroSection() {
   return (
@@ -18,9 +19,9 @@ function HeroSection() {
         </div>
 
         <div className="home-hero-image-wrapper">
-          <img
-            src="https://placehold.co/600x700?text=WASTRA+Collection"
-            alt="WASTRA new season collection"
+                    <img
+            src={heroImage}
+            alt="A smiling couple wearing casual brown and floral outfits"
             className="home-hero-image"
           />
         </div>
