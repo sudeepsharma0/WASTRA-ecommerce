@@ -3,6 +3,9 @@ import MainLayout from "./components/common/MainLayout";
 import AdminLayout from "./components/admin/AdminLayout";
 import Placeholder from "./pages/Placeholder";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import SellerApplications from "./pages/admin/SellerApplications";
+import SellerApplicationDetail from "./pages/admin/SellerApplicationDetail";
+import ProductModeration from "./pages/admin/ProductModeration";
 
 const page = (title) => <Placeholder title={title} />;
 
@@ -38,9 +41,10 @@ export default function App() {
         <Route path="categories" element={page("Category Management")} />
         <Route path="inventory" element={page("Inventory")} />
         <Route path="orders" element={page("Orders")} />
-        <Route path="products" element={page("Product Moderation")} />
+        <Route path="products" element={<ProductModeration />} />
         <Route path="customers" element={page("Customers")} />
-        <Route path="sellers" element={page("Seller Applications")} />
+        <Route path="sellers" element={<SellerApplications />} />
+        <Route path="sellers/:id" element={<SellerApplicationDetail />} />
         <Route path="profile" element={page("Admin Profile")} />
         <Route path="notifications" element={page("Notifications")} />
         <Route path="reports" element={page("Reports")} />
