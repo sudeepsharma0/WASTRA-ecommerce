@@ -3,6 +3,9 @@ import MainLayout from "./components/common/MainLayout";
 import AdminLayout from "./components/admin/AdminLayout";
 import Placeholder from "./pages/Placeholder";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import CategoryManagement from "./pages/admin/CategoryManagement";
+import InventoryList from "./pages/admin/InventoryList";
+import InventoryUpdate from "./pages/admin/InventoryUpdate";
 import SellerApplications from "./pages/admin/SellerApplications";
 import SellerApplicationDetail from "./pages/admin/SellerApplicationDetail";
 import ProductModeration from "./pages/admin/ProductModeration";
@@ -38,8 +41,9 @@ export default function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
-        <Route path="categories" element={page("Category Management")} />
-        <Route path="inventory" element={page("Inventory")} />
+        <Route path="categories" element={<CategoryManagement />} />
+        <Route path="inventory" element={<InventoryList />} />
+        <Route path="inventory/:sku" element={<InventoryUpdate />} />
         <Route path="orders" element={page("Orders")} />
         <Route path="products" element={<ProductModeration />} />
         <Route path="customers" element={page("Customers")} />
