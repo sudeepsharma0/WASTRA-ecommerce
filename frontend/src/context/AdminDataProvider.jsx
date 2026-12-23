@@ -6,14 +6,24 @@ import {
 } from "../data/adminModerationData";
 import { sampleCategories } from "../data/categoriesData";
 import { sampleInventory } from "../data/inventoryData";
+import { sampleOrders } from "../data/ordersData";
+import { formatNow } from "../utils/orders";
 
-// Keeps the sample sellers, products, categories and inventory in memory so
-// that every admin page shows the same data. Changes reset on page refresh.
+const STEP_BY_STATUS = {
+  Processing: "confirmed",
+  Shipped: "shipping",
+  Delivered: "delivered",
+  Cancelled: "cancelled",
+};
+
+// Keeps the sample admin data in memory so every admin page shows the same
+// information. Changes reset when the page refreshes (Phase 1 demo).
 export default function AdminDataProvider({ children }) {
   const [sellers, setSellers] = useState(sellerApplications);
   const [products, setProducts] = useState(moderationProducts);
   const [categories, setCategories] = useState(sampleCategories);
   const [inventory, setInventory] = useState(sampleInventory);
+  const [orders, setOrders] = useState(sampleOrders);
 
   const updateSellerStatus = (id, status) =>
     setSellers((prev) => prev.map((s) => (s._id === id ? { ...s, status } : s)));
@@ -36,6 +46,33 @@ export default function AdminDataProvider({ children }) {
   const updateStock = (sku, stock) =>
     setInventory((prev) => prev.map((i) => (i.sku === sku ? { ...i, stock } : i)));
 
+  const updateOrderStatus = (id, status, { trackingId = "", note = "" } = {}) => {
+    const time = formatNow();
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== id) return order;
+        const event = {
+          by: "Admin",
+          event: `Status changed to ${status}`,
+          note,
+          time,
+          step: STEP_BY_STATUS[status],
+        };
+        const paidOnDelivery =
+          status === "Delivered" && order.payment.method === "COD";
+        return {
+          ...order,
+          status,
+          trackingId: trackingId || order.trackingId,
+          payment: paidOnDelivery
+            ? { ...order.payment, status: "Paid" }
+            : order.payment,
+          history: [...order.history, event],
+        };
+      })
+    );
+  };
+
   return (
     <AdminDataContext.Provider
       value={{
@@ -43,12 +80,14 @@ export default function AdminDataProvider({ children }) {
         products,
         categories,
         inventory,
+        orders,
         updateSellerStatus,
         updateProductStatus,
         addCategory,
         updateCategory,
         deleteCategory,
         updateStock,
+        updateOrderStatus,
       }}
     >
       {children}

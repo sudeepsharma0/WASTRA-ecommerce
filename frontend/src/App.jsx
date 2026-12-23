@@ -6,6 +6,8 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import CategoryManagement from "./pages/admin/CategoryManagement";
 import InventoryList from "./pages/admin/InventoryList";
 import InventoryUpdate from "./pages/admin/InventoryUpdate";
+import OrdersList from "./pages/admin/OrdersList";
+import OrderDetail from "./pages/admin/OrderDetail";
 import SellerApplications from "./pages/admin/SellerApplications";
 import SellerApplicationDetail from "./pages/admin/SellerApplicationDetail";
 import ProductModeration from "./pages/admin/ProductModeration";
@@ -44,7 +46,8 @@ export default function App() {
         <Route path="categories" element={<CategoryManagement />} />
         <Route path="inventory" element={<InventoryList />} />
         <Route path="inventory/:sku" element={<InventoryUpdate />} />
-        <Route path="orders" element={page("Orders")} />
+        <Route path="orders" element={<OrdersList />} />
+        <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="products" element={<ProductModeration />} />
         <Route path="customers" element={page("Customers")} />
         <Route path="sellers" element={<SellerApplications />} />

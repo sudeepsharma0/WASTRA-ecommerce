@@ -3,6 +3,7 @@ const STYLES = {
   Processing: "bg-[#c5cbff] text-[#07215f]",
   Shipped: "bg-[#e6a6ff] text-[#2d0434]",
   Pending: "bg-[#ffdeb0] text-[#ee7621]",
+  Paid: "bg-[#b2eebe] text-[#0e630b]",
   "Low Stock": "bg-[#ffd3d3] text-[#a50808]",
   "In Stock": "bg-[#b2eebe] text-[#0e630b]",
   "Out of Stock": "bg-[#a50808] text-white",
