@@ -8,6 +8,8 @@ import InventoryList from "./pages/admin/InventoryList";
 import InventoryUpdate from "./pages/admin/InventoryUpdate";
 import OrdersList from "./pages/admin/OrdersList";
 import OrderDetail from "./pages/admin/OrderDetail";
+import CustomersList from "./pages/admin/CustomersList";
+import CustomerProfile from "./pages/admin/CustomerProfile";
 import SellerApplications from "./pages/admin/SellerApplications";
 import SellerApplicationDetail from "./pages/admin/SellerApplicationDetail";
 import ProductModeration from "./pages/admin/ProductModeration";
@@ -49,7 +51,8 @@ export default function App() {
         <Route path="orders" element={<OrdersList />} />
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="products" element={<ProductModeration />} />
-        <Route path="customers" element={page("Customers")} />
+        <Route path="customers" element={<CustomersList />} />
+        <Route path="customers/:id" element={<CustomerProfile />} />
         <Route path="sellers" element={<SellerApplications />} />
         <Route path="sellers/:id" element={<SellerApplicationDetail />} />
         <Route path="profile" element={page("Admin Profile")} />

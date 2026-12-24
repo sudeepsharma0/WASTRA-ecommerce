@@ -12,6 +12,8 @@ const STYLES = {
   Active: "bg-[#b2eebe] text-[#0e630b]",
   Rejected: "bg-[#ffd3d3] text-[#a50808]",
   Inactive: "bg-[#e5e7eb] text-[#374151]",
+  Blocked: "bg-[#ffd3d3] text-[#a50808]",
+  Suspended: "bg-[#e6a6ff] text-[#2d0434]",
 };
 
 export default function StatusBadge({ status }) {

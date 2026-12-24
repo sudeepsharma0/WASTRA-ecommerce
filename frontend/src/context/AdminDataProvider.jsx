@@ -7,6 +7,7 @@ import {
 import { sampleCategories } from "../data/categoriesData";
 import { sampleInventory } from "../data/inventoryData";
 import { sampleOrders } from "../data/ordersData";
+import { sampleCustomers } from "../data/customersData";
 import { formatNow } from "../utils/orders";
 
 const STEP_BY_STATUS = {
@@ -24,6 +25,7 @@ export default function AdminDataProvider({ children }) {
   const [categories, setCategories] = useState(sampleCategories);
   const [inventory, setInventory] = useState(sampleInventory);
   const [orders, setOrders] = useState(sampleOrders);
+  const [customers, setCustomers] = useState(sampleCustomers);
 
   const updateSellerStatus = (id, status) =>
     setSellers((prev) => prev.map((s) => (s._id === id ? { ...s, status } : s)));
@@ -73,6 +75,33 @@ export default function AdminDataProvider({ children }) {
     );
   };
 
+  const addCustomer = (data) => {
+    const joinedOn = new Date().toLocaleDateString("en-US", {
+      month: "short",
+      day: "2-digit",
+      year: "numeric",
+    });
+    setCustomers((prev) => [
+      {
+        id: `C${String(Date.now()).slice(-6)}`,
+        joinedOn,
+        status: "Active",
+        dateOfBirth: "",
+        addresses: data.address
+          ? [{ label: "Home", line: data.address, isDefault: true }]
+          : [],
+        ...data,
+      },
+      ...prev,
+    ]);
+  };
+
+  const updateCustomer = (id, data) =>
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, ...data } : c)));
+
+  const setCustomerStatus = (id, status) =>
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
+
   return (
     <AdminDataContext.Provider
       value={{
@@ -81,6 +110,7 @@ export default function AdminDataProvider({ children }) {
         categories,
         inventory,
         orders,
+        customers,
         updateSellerStatus,
         updateProductStatus,
         addCategory,
@@ -88,6 +118,9 @@ export default function AdminDataProvider({ children }) {
         deleteCategory,
         updateStock,
         updateOrderStatus,
+        addCustomer,
+        updateCustomer,
+        setCustomerStatus,
       }}
     >
       {children}
