@@ -1,6 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./components/common/MainLayout";
 import AdminLayout from "./components/admin/AdminLayout";
+import HomePage from "./pages/HomePage";
+import WishlistPage from "./pages/WishlistPage";
 import Placeholder from "./pages/Placeholder";
 
 // Customer account pages
@@ -31,12 +33,15 @@ const page = (title) => <Placeholder title={title} />;
 export default function App() {
   return (
     <Routes>
-      {/* Customer side */}
+      {/* Customer side: shared Header and Footer */}
       <Route element={<MainLayout />}>
-        <Route path="/" element={page("Homepage")} />
+        {/* Completed pages */}
+        <Route path="/" element={<HomePage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+
+        {/* Other team pages - temporary placeholders */}
         <Route path="/products" element={page("Product Listing")} />
         <Route path="/products/:id" element={page("Product Details")} />
-        <Route path="/wishlist" element={page("Wishlist")} />
         <Route path="/cart" element={page("Cart")} />
         <Route path="/checkout" element={page("Checkout")} />
         <Route path="/orders/:id" element={page("Order Tracking")} />

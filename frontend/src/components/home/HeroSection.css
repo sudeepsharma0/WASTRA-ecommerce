@@ -1,0 +1,128 @@
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background: #e4c9ab;
+}
+
+/* Text column on the left */
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 46%;
+  padding: 64px 0;
+}
+
+.home-hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.home-hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.home-hero-text {
+  max-width: 380px;
+  margin-top: 16px;
+  font-size: 17px;
+  color: var(--color-text-muted);
+}
+
+.home-hero-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 32px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+}
+
+.home-hero-button:hover {
+  background: var(--color-primary-dark);
+}
+
+.home-hero-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Photo on the right half, fading softly into the background */
+.home-hero-image-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+}
+
+.home-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 29%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 29%
+  );
+}
+
+@media (max-width: 1024px) {
+  .home-hero-content {
+    max-width: 52%;
+    padding: 48px 0;
+  }
+}
+
+/* Mobile: text first, photo underneath */
+@media (max-width: 768px) {
+  .home-hero-inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-hero-content {
+    max-width: none;
+    padding: 28px 0 12px;
+  }
+
+  .home-hero-text {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .home-hero-button {
+    margin-top: 20px;
+    padding: 10px 28px;
+  }
+
+    .home-hero-image-wrapper {
+    position: relative;
+    width: auto;
+    height: 260px;
+    margin-inline: -16px;
+  }
+
+  .home-hero-image {
+  height: 100%;
+  object-position: center top;
+  transform: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 13%);
+}
+}
