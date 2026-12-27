@@ -13,6 +13,10 @@ import CustomerProfile from "./pages/admin/CustomerProfile";
 import SellerApplications from "./pages/admin/SellerApplications";
 import SellerApplicationDetail from "./pages/admin/SellerApplicationDetail";
 import ProductModeration from "./pages/admin/ProductModeration";
+import ReportsAnalytics from "./pages/admin/ReportsAnalytics";
+import AdminProfile from "./pages/admin/AdminProfile";
+import Notifications from "./pages/admin/Notifications";
+import AdminSettings from "./pages/admin/AdminSettings";
 
 const page = (title) => <Placeholder title={title} />;
 
@@ -55,10 +59,10 @@ export default function App() {
         <Route path="customers/:id" element={<CustomerProfile />} />
         <Route path="sellers" element={<SellerApplications />} />
         <Route path="sellers/:id" element={<SellerApplicationDetail />} />
-        <Route path="profile" element={page("Admin Profile")} />
-        <Route path="notifications" element={page("Notifications")} />
-        <Route path="reports" element={page("Reports")} />
-        <Route path="settings" element={page("Settings")} />
+        <Route path="profile" element={<AdminProfile />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="reports" element={<ReportsAnalytics />} />
+        <Route path="settings" element={<AdminSettings />} />
       </Route>
     </Routes>
   );

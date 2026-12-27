@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useAdminData } from "../../context/AdminDataContext";
 import {
   BellIcon,
   ChevronDownIcon,
@@ -9,6 +10,10 @@ import {
 } from "./icons";
 
 export default function AdminHeader({ menuOpen, onMenuClick }) {
+  const { adminProfile, notifications, adminSettings } = useAdminData();
+  const unread = notifications.filter((n) => !n.read).length;
+  const firstName = adminProfile.name.split(" ")[0];
+
   return (
     <header className="sticky top-0 z-50 h-14 bg-[#f8efe6] shadow-[0_4px_2px_rgba(0,0,0,0.25)]">
       <div className="flex h-full items-center justify-between gap-4 px-4 lg:px-[60px]">
@@ -26,9 +31,9 @@ export default function AdminHeader({ menuOpen, onMenuClick }) {
           {/* Replace with the WASTRA logo image when it is ready. */}
           <Link
             to="/admin/dashboard"
-            className="font-heading text-2xl font-semibold tracking-wide text-brand"
+            className="max-w-[200px] truncate font-heading text-2xl font-semibold tracking-wide text-brand"
           >
-            WASTRA
+            {adminSettings.storeName}
           </Link>
         </div>
 
@@ -49,10 +54,20 @@ export default function AdminHeader({ menuOpen, onMenuClick }) {
 
           <Link
             to="/admin/notifications"
-            aria-label="Notifications"
-            className="hover:text-brand"
+            aria-label={
+              unread > 0 ? `Notifications, ${unread} unread` : "Notifications"
+            }
+            className="relative hover:text-brand"
           >
             <BellIcon />
+            {unread > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-2 -top-2 flex size-[18px] items-center justify-center rounded-full bg-[#a50808] text-[11px] font-medium text-white"
+              >
+                {unread > 9 ? "9+" : unread}
+              </span>
+            )}
           </Link>
           <Link
             to="/admin/settings"
@@ -67,9 +82,9 @@ export default function AdminHeader({ menuOpen, onMenuClick }) {
             aria-label="Admin profile"
           >
             <span className="flex size-6 items-center justify-center rounded-full bg-[#4b2e2b] text-sm font-medium text-white">
-              A
+              {firstName.charAt(0).toUpperCase()}
             </span>
-            <span className="hidden text-xs font-medium sm:inline">Admin</span>
+            <span className="hidden text-xs font-medium sm:inline">{firstName}</span>
             <ChevronDownIcon />
           </Link>
         </div>

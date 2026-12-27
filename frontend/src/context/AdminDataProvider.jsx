@@ -8,6 +8,11 @@ import { sampleCategories } from "../data/categoriesData";
 import { sampleInventory } from "../data/inventoryData";
 import { sampleOrders } from "../data/ordersData";
 import { sampleCustomers } from "../data/customersData";
+import {
+  initialAdminProfile,
+  initialAdminSettings,
+  sampleNotifications,
+} from "../data/adminAccountData";
 import { formatNow } from "../utils/orders";
 
 const STEP_BY_STATUS = {
@@ -26,6 +31,9 @@ export default function AdminDataProvider({ children }) {
   const [inventory, setInventory] = useState(sampleInventory);
   const [orders, setOrders] = useState(sampleOrders);
   const [customers, setCustomers] = useState(sampleCustomers);
+  const [adminProfile, setAdminProfile] = useState(initialAdminProfile);
+  const [notifications, setNotifications] = useState(sampleNotifications);
+  const [adminSettings, setAdminSettings] = useState(initialAdminSettings);
 
   const updateSellerStatus = (id, status) =>
     setSellers((prev) => prev.map((s) => (s._id === id ? { ...s, status } : s)));
@@ -102,6 +110,18 @@ export default function AdminDataProvider({ children }) {
   const setCustomerStatus = (id, status) =>
     setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
 
+  const updateAdminProfile = (data) =>
+    setAdminProfile((prev) => ({ ...prev, ...data }));
+
+  const updateAdminSettings = (data) =>
+    setAdminSettings((prev) => ({ ...prev, ...data }));
+
+  const markNotificationRead = (id) =>
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+
+  const markAllNotificationsRead = () =>
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+
   return (
     <AdminDataContext.Provider
       value={{
@@ -111,6 +131,9 @@ export default function AdminDataProvider({ children }) {
         inventory,
         orders,
         customers,
+        adminProfile,
+        notifications,
+        adminSettings,
         updateSellerStatus,
         updateProductStatus,
         addCategory,
@@ -121,6 +144,10 @@ export default function AdminDataProvider({ children }) {
         addCustomer,
         updateCustomer,
         setCustomerStatus,
+        updateAdminProfile,
+        updateAdminSettings,
+        markNotificationRead,
+        markAllNotificationsRead,
       }}
     >
       {children}
