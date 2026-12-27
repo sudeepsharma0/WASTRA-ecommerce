@@ -2,6 +2,14 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./components/common/MainLayout";
 import AdminLayout from "./components/admin/AdminLayout";
 import Placeholder from "./pages/Placeholder";
+
+// Customer account pages
+import CustomerProfile from "./pages/account/CustomerProfile";
+import AccountSettings from "./pages/account/AccountSettings";
+import AddressManagement from "./pages/account/AddressManagement";
+
+// Admin pages
+import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import CategoryManagement from "./pages/admin/CategoryManagement";
 import InventoryList from "./pages/admin/InventoryList";
@@ -9,7 +17,7 @@ import InventoryUpdate from "./pages/admin/InventoryUpdate";
 import OrdersList from "./pages/admin/OrdersList";
 import OrderDetail from "./pages/admin/OrderDetail";
 import CustomersList from "./pages/admin/CustomersList";
-import CustomerProfile from "./pages/admin/CustomerProfile";
+import AdminCustomerProfile from "./pages/admin/CustomerProfile";
 import SellerApplications from "./pages/admin/SellerApplications";
 import SellerApplicationDetail from "./pages/admin/SellerApplicationDetail";
 import ProductModeration from "./pages/admin/ProductModeration";
@@ -35,15 +43,15 @@ export default function App() {
         <Route path="/login" element={page("Login")} />
         <Route path="/register" element={page("Register")} />
         <Route path="/forgot-password" element={page("Forgot Password")} />
-        <Route path="/account/profile" element={page("Profile")} />
-        <Route path="/account/settings" element={page("Settings")} />
-        <Route path="/account/addresses" element={page("Addresses")} />
+        <Route path="/account/profile" element={<CustomerProfile />} />
+        <Route path="/account/settings" element={<AccountSettings />} />
+        <Route path="/account/addresses" element={<AddressManagement />} />
         <Route path="/seller/apply" element={page("Become a Seller")} />
         <Route path="/seller/dashboard" element={page("Seller Dashboard")} />
       </Route>
 
       {/* Admin login has its own page without the sidebar */}
-      <Route path="/admin/login" element={page("Admin Login")} />
+      <Route path="/admin/login" element={<AdminLogin />} />
 
       {/* Admin side: header + sidebar from AdminLayout */}
       <Route path="/admin" element={<AdminLayout />}>
@@ -56,7 +64,7 @@ export default function App() {
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="products" element={<ProductModeration />} />
         <Route path="customers" element={<CustomersList />} />
-        <Route path="customers/:id" element={<CustomerProfile />} />
+        <Route path="customers/:id" element={<AdminCustomerProfile />} />
         <Route path="sellers" element={<SellerApplications />} />
         <Route path="sellers/:id" element={<SellerApplicationDetail />} />
         <Route path="profile" element={<AdminProfile />} />

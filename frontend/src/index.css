@@ -4,8 +4,10 @@
   --color-brand: #7b502e;
   --color-brand-dark: #6a4426;
   --color-cream: #f9f6f1;
+  --color-sand: #f8efe6;
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --font-alt: "Poppins", system-ui, sans-serif;
 }
 
 body {
