@@ -199,7 +199,7 @@ export default function Header() {
                       Shop by Category
                     </p>
 
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-4 mt-3">
                       {SHOP_CATEGORIES.map((item) => (
                         <Link
                           key={item.name}
@@ -224,7 +224,7 @@ export default function Header() {
                       Cultural Collections
                     </p>
 
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-4 mt-3">
                       {CULTURAL_COLLECTIONS.map((item) => (
                         <Link
                           key={item.name}
