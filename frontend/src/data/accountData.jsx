@@ -1,5 +1,5 @@
-const STORAGE_KEY = "wastra_account_data";
-const ADDRESS_STORAGE_KEY = "wastra_saved_addresses";
+const STORAGE_KEY = "vastra_account_data";
+const ADDRESS_STORAGE_KEY = "vastra_saved_addresses";
 
 export const defaultAccountData = {
   name: "Sudeep Sharma",
