@@ -1,217 +1,433 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  Search,
+  Heart,
+  ShoppingBag,
+  Bell,
+  UserRound,
+  ChevronDown,
+  Menu,
+  X,
+  ArrowUpRight,
+} from "lucide-react";
 
-// NOTE: Category links use query strings (?category=men). The product listing
-// page owner (Sudip) must read these. Confirm the names with the team.
-const NAV_LINKS = [
-  { label: "Home", to: "/" },
-  { label: "New Arrivals", to: "/products?sort=newest" },
-  { label: "Men’s Wear", to: "/products?category=men" },
-  { label: "Women’s Wear", to: "/products?category=women" },
-  { label: "Kids Wear", to: "/products?category=kids" },
-  { label: "Caps", to: "/products?category=caps" },
-  { label: "Bags", to: "/products?category=bags" },
+import vastraLogo from "../../assets/vastra-logo.svg";
+
+const SHOP_CATEGORIES = [
+  { name: "New Arrivals", path: "/products?category=new-arrivals" },
+  { name: "Men's Wear", path: "/products?category=men" },
+  { name: "Women's Wear", path: "/products?category=women" },
+  { name: "Kids Wear", path: "/products?category=kids" },
+  { name: "Caps & Accessories", path: "/products?category=accessories" },
+  { name: "Bags", path: "/products?category=bags" },
 ];
 
-function Icon({ size = 24, children }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
-}
+const CULTURAL_COLLECTIONS = [
+  { name: "Nepali Heritage", path: "/products?collection=nepali-heritage" },
+  { name: "Newari Edit", path: "/products?collection=newari" },
+  { name: "Rai Edit", path: "/products?collection=rai" },
+  { name: "Himalayan Edit", path: "/products?collection=himalayan" },
+];
 
-const SearchIcon = () => (
-  <Icon size={20}>
-    <circle cx="11" cy="11" r="8" />
-    <path d="m21 21-4.35-4.35" />
-  </Icon>
-);
+function SearchForm({ onSearch, mobile = false }) {
+  const [query, setQuery] = useState("");
 
-const HeartIcon = () => (
-  <Icon>
-    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-  </Icon>
-);
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
-const CartIcon = () => (
-  <Icon>
-    <circle cx="9" cy="21" r="1" />
-    <circle cx="20" cy="21" r="1" />
-    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-  </Icon>
-);
+    if (query.trim()) {
+      onSearch(query.trim());
+    }
+  };
 
-const BellIcon = () => (
-  <Icon>
-    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-  </Icon>
-);
-
-const UserIcon = () => (
-  <Icon>
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
-  </Icon>
-);
-
-const MenuIcon = () => (
-  <Icon>
-    <path d="M3 6h18M3 12h18M3 18h18" />
-  </Icon>
-);
-
-const CloseIcon = () => (
-  <Icon>
-    <path d="M18 6 6 18M6 6l12 12" />
-  </Icon>
-);
-
-function SearchForm({ query, setQuery, onSubmit, className = "" }) {
   return (
     <form
-      onSubmit={onSubmit}
-      role="search"
-      className={`h-9 items-center gap-1 rounded-[13px] border border-[#868686] bg-white px-2.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand ${className}`}
+      onSubmit={handleSubmit}
+      className={`flex items-center border border-sand bg-cream transition-all duration-200 focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/10 ${
+        mobile
+          ? "w-full rounded-full px-4"
+          : "w-52.5 rounded-full px-3 xl:w-57.5"
+      }`}
     >
-      <SearchIcon />
+      <Search size={18} strokeWidth={1.6} className="shrink-0 text-brand" />
+
       <input
-        type="search"
+        type="text"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search ..."
-        aria-label="Search products"
-        className="min-w-0 flex-1 bg-transparent font-alt text-sm text-black outline-none placeholder:text-black"
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search products..."
+        className="w-full bg-transparent px-3 py-2.5 text-sm text-text outline-none placeholder:text-text/50"
       />
     </form>
   );
 }
 
-const iconLink = "text-black transition-colors hover:text-brand";
+function IconButton({ to, label, children, onClick }) {
+  const className =
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-brand-dark transition-colors duration-200 hover:bg-sand hover:text-burgundy";
+
+  if (to) {
+    return (
+      <Link to={to} aria-label={label} title={label} className={className}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={className}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const navigate = useNavigate();
 
-  // Close the mobile menu with the Escape key.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [collectionOpen, setCollectionOpen] = useState(false);
+  const [mobileCollectionOpen, setMobileCollectionOpen] = useState(false);
+
+  const closeTimer = useRef(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    clearCloseTimer();
+
+    closeTimer.current = setTimeout(() => {
+      setCollectionOpen(false);
+    }, 300);
+  };
+
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setOpen(false);
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setCollectionOpen(false);
+        setMenuOpen(false);
+        setMobileCollectionOpen(false);
+      }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      clearCloseTimer();
+    };
   }, []);
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    navigate(`/products?search=${encodeURIComponent(q)}`);
-    setOpen(false);
+  const handleSearch = (query) => {
+    navigate(`/products?search=${encodeURIComponent(query)}`);
+    setMenuOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-sand shadow-[0_4px_2px_rgba(0,0,0,0.25)]">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-4 lg:px-[78px]">
-        {/* Replace this wordmark with the WASTRA logo image when it is ready. */}
-        <Link
-          to="/"
-          className="font-heading text-2xl font-semibold tracking-wide text-brand"
-        >
-          WASTRA
+    <header className="sticky top-0 z-50 w-full border-b border-sand bg-white shadow-sm">
+      <div className="mx-auto flex h-20.5 max-w-360 items-center justify-between px-5 sm:px-8 lg:px-12">
+        {/* Logo */}
+        <Link to="/" className="flex shrink-0 items-center">
+          <img
+            src={vastraLogo}
+            alt="VASTRA"
+            className="h-10 w-auto max-w-47.5 object-contain sm:h-14"
+          />
         </Link>
 
-        {/* Desktop navigation */}
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-6 text-sm font-medium lg:flex"
-        >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className="whitespace-nowrap text-black transition-colors hover:text-brand"
+        {/* Desktop Navigation */}
+        <nav className="hidden h-full items-center gap-7 lg:flex xl:gap-9">
+          <Link
+            to="/"
+            className="text-sm font-medium text-text transition-colors hover:text-terracotta"
+          >
+            Home
+          </Link>
+
+          {/* Collection Dropdown */}
+          <div
+            className="flex h-full items-center"
+            onMouseEnter={() => {
+              clearCloseTimer();
+              setCollectionOpen(true);
+            }}
+            onMouseLeave={scheduleClose}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                clearCloseTimer();
+                setCollectionOpen(true);
+              }}
+              aria-expanded={collectionOpen}
+              className={`flex h-full items-center gap-1.5 text-sm font-medium transition-colors ${
+                collectionOpen
+                  ? "text-terracotta"
+                  : "text-text hover:text-terracotta"
+              }`}
             >
-              {link.label}
-            </Link>
-          ))}
+              Collection
+              <ChevronDown
+                size={15}
+                className={`transition-transform duration-200 ${
+                  collectionOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {collectionOpen && (
+              <div
+                className="absolute left-0 right-0 top-full w-full border-t border-sand bg-white shadow-lg"
+                onMouseEnter={clearCloseTimer}
+                onMouseLeave={scheduleClose}
+              >
+                <div className="mx-auto grid max-w-275 grid-cols-3 gap-12 px-8 py-9">
+                  {/* Shop by Category */}
+                  <div>
+                    <p className="mb-7 text-s font-semibold uppercase tracking-[0.16em] text-terracotta">
+                      Shop by Category
+                    </p>
+
+                    <div className="flex flex-col gap-4 mt-3">
+                      {SHOP_CATEGORIES.map((item) => (
+                        <Link
+                          key={item.name}
+                          to={item.path}
+                          onClick={() => setCollectionOpen(false)}
+                          className="group flex items-center justify-between text-sm text-text transition-colors hover:text-terracotta"
+                        >
+                          <span>{item.name}</span>
+
+                          <ArrowUpRight
+                            size={15}
+                            className="-translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Cultural Collections */}
+                  <div>
+                    <p className="mb-7 text-s font-semibold uppercase tracking-[0.16em] text-terracotta">
+                      Cultural Collections
+                    </p>
+
+                    <div className="flex flex-col gap-4 mt-3">
+                      {CULTURAL_COLLECTIONS.map((item) => (
+                        <Link
+                          key={item.name}
+                          to={item.path}
+                          onClick={() => setCollectionOpen(false)}
+                          className="group flex items-center justify-between text-sm text-text transition-colors hover:text-terracotta"
+                        >
+                          <span>{item.name}</span>
+
+                          <ArrowUpRight
+                            size={15}
+                            className="-translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Discover VASTRA */}
+                  <div className="flex flex-col justify-around border-l border-sand pl-9">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
+                      Discover VASTRA
+                    </p>
+
+                    <h3 className="mb-3 font-heading text-2xl text-brand-dark">
+                      Tradition meets modern style.
+                    </h3>
+
+                    <p className="mb-5 text-sm leading-6 text-text/70">
+                      Explore clothing that brings cultural identity and
+                      contemporary fashion together.
+                    </p>
+
+                    <Link
+                      to="/products"
+                      onClick={() => setCollectionOpen(false)}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-burgundy transition-colors hover:text-terracotta"
+                    >
+                      Explore all collections
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <Link
+            to="/about"
+            className="text-sm font-medium text-text transition-colors hover:text-terracotta"
+          >
+            About
+          </Link>
+
+          <Link
+            to="/contact"
+            className="text-sm font-medium text-text transition-colors hover:text-terracotta"
+          >
+            Contact Us
+          </Link>
         </nav>
 
-        <div className="flex items-center gap-4 lg:gap-6">
-          <SearchForm
-            query={query}
-            setQuery={setQuery}
-            onSubmit={handleSearch}
-            className="hidden w-44 lg:flex"
-          />
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 xl:flex 2xl:gap-4">
+          <SearchForm onSearch={handleSearch} />
 
-          <Link to="/wishlist" aria-label="Wishlist" className={iconLink}>
-            <HeartIcon />
-          </Link>
-          <Link to="/cart" aria-label="Cart" className={iconLink}>
-            <CartIcon />
-          </Link>
-          {/* Notifications have no page yet, so this is a button for now. */}
+          <div className="flex items-center gap-1 2xl:gap-2">
+            <IconButton to="/wishlist" label="Wishlist">
+              <Heart size={21} strokeWidth={1.6} />
+            </IconButton>
+
+            <IconButton to="/cart" label="Cart">
+              <ShoppingBag size={21} strokeWidth={1.6} />
+            </IconButton>
+
+            <IconButton label="Notifications">
+              <Bell size={21} strokeWidth={1.6} />
+            </IconButton>
+
+            <IconButton to="/account/profile" label="My Account">
+              <UserRound size={21} strokeWidth={1.6} />
+            </IconButton>
+          </div>
+        </div>
+
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 xl:hidden">
+          <IconButton to="/wishlist" label="Wishlist">
+            <Heart size={21} strokeWidth={1.6} />
+          </IconButton>
+
+          <IconButton to="/cart" label="Cart">
+            <ShoppingBag size={21} strokeWidth={1.6} />
+          </IconButton>
+
           <button
             type="button"
-            aria-label="Notifications"
-            className={`${iconLink} hidden sm:inline-flex`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-brand-dark transition-colors hover:bg-sand"
           >
-            <BellIcon />
-          </button>
-          <Link to="/account/profile" aria-label="My account" className={iconLink}>
-            <UserIcon />
-          </Link>
-
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            className={`${iconLink} lg:hidden`}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <CloseIcon /> : <MenuIcon />}
+            {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div
-          id="mobile-menu"
-          className="border-t border-[#e3d5c6] bg-sand px-4 pb-4 pt-3 lg:hidden"
-        >
-          <SearchForm
-            query={query}
-            setQuery={setQuery}
-            onSubmit={handleSearch}
-            className="flex w-full"
-          />
-          <nav aria-label="Mobile" className="mt-3 flex flex-col">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                onClick={() => setOpen(false)}
-                className="border-b border-[#e3d5c6] py-3 text-sm font-medium text-black hover:text-brand"
-              >
-                {link.label}
-              </Link>
-            ))}
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="border-t border-sand bg-white px-5 py-5 shadow-lg xl:hidden">
+          <div className="mb-5">
+            <SearchForm onSearch={handleSearch} mobile />
+          </div>
+
+          <nav className="flex flex-col">
+            <Link
+              to="/"
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-sand/60 py-3.5 text-sm font-medium text-text"
+            >
+              Home
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileCollectionOpen(!mobileCollectionOpen)}
+              className="flex items-center justify-between border-b border-sand/60 py-3.5 text-left text-sm font-medium text-text"
+            >
+              Collection
+              <ChevronDown
+                size={17}
+                className={`transition-transform ${
+                  mobileCollectionOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {mobileCollectionOpen && (
+              <div className="space-y-4 bg-cream px-4 py-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-terracotta">
+                  Shop by Category
+                </p>
+
+                {SHOP_CATEGORIES.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={() => setMenuOpen(false)}
+                    className="block text-sm text-brand"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+
+                <p className="pt-2 text-xs font-semibold uppercase tracking-wider text-terracotta">
+                  Cultural Collections
+                </p>
+
+                {CULTURAL_COLLECTIONS.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={() => setMenuOpen(false)}
+                    className="block text-sm text-brand"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <Link
+              to="/about"
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-sand/60 py-3.5 text-sm font-medium text-text"
+            >
+              About
+            </Link>
+
+            <Link
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-sand/60 py-3.5 text-sm font-medium text-text"
+            >
+              Contact Us
+            </Link>
+
+            <Link
+              to="/account/profile"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 py-3.5 text-sm font-medium text-text"
+            >
+              <UserRound size={18} />
+              My Account
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 py-3.5 text-left text-sm font-medium text-text"
+            >
+              <Bell size={18} />
+              Notifications
+            </button>
           </nav>
         </div>
       )}
