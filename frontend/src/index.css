@@ -1,17 +1,74 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #7b502e;
-  --color-brand-dark: #6a4426;
-  --color-cream: #f9f6f1;
-  --color-sand: #f8efe6;
+  --color-brand: #72513d;
+  --color-brand-dark: #3e2d24;
+  --color-cream: #faf7f0;
+  --color-sand: #ede2d2;
+  --color-terracotta: #986c54;
+  --color-burgundy: #854b49;
+  --color-text: #59483d;
+
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --font-alt: "Poppins", system-ui, sans-serif;
+  --font-alt: system-ui, sans-serif;
+}
+
+:root {
+  /* Shared VASTRA theme */
+  --color-bg: #faf7f0;
+  --color-surface: #ffffff;
+  --color-primary: #72513d;
+  --color-primary-dark: #3e2d24;
+  --color-hero-bg: #ede2d2;
+  --color-text: #59483d;
+  --color-text-muted: #8a796c;
+  --color-accent: #986c54;
+  --color-danger: #d62828;
+  --color-border: #ede2d2;
+
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --container-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  background-color: var(--color-cream);
-  font-family: var(--font-body);
-  color: #000;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(100% - 32px, var(--container-width));
+  margin-inline: auto;
 }
