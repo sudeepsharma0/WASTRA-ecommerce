@@ -31,7 +31,7 @@ export default function AdminLogin() {
       setLoading(false);
 
       if (
-        email.trim().toLowerCase() === "admin@wastra.com" &&
+        email.trim().toLowerCase() === "admin@vastra.com" &&
         password === "Admin123"
       ) {
         showMessage(

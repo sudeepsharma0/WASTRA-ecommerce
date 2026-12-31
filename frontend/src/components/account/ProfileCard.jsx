@@ -1,42 +1,51 @@
+import { UserRound, Pencil } from "lucide-react";
+
 export default function ProfileCard({ customer, onEdit }) {
   const initials = customer.name
     ? customer.name
-        .split(" ")
+        .trim()
+        .split(/\s+/)
         .map((word) => word[0])
         .join("")
         .slice(0, 2)
         .toUpperCase()
-    : "CU";
+    : null;
 
   return (
-    <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-brand text-2xl font-semibold text-white">
-            {initials}
+    <section className="border-b border-sand pb-8">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-5">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-sand bg-cream">
+            {initials ? (
+              <span className="font-heading text-2xl text-brand-dark">
+                {initials}
+              </span>
+            ) : (
+              <UserRound size={30} strokeWidth={1.3} className="text-brand" />
+            )}
           </div>
 
-          <div>
-            <p className="text-sm text-stone-500">Customer Profile</p>
-
-            <h2 className="mt-1 font-heading text-2xl font-semibold text-stone-800">
-              {customer.name || "Customer Name"}
-            </h2>
-
-            <p className="mt-1 text-sm text-stone-500">
-              {customer.email || "customer@example.com"}
+          <div className="min-w-0">
+            <p className="mb-1 text-xs uppercase tracking-[0.18em] text-terracotta">
+              Personal account
             </p>
 
-            <p className="mt-1 text-sm text-stone-500">
-              {customer.phone || "Phone number not added"}
+            <h2 className="font-heading text-2xl font-medium text-brand-dark sm:text-3xl">
+              {customer.name || "Your Profile"}
+            </h2>
+
+            <p className="mt-2 break-all text-sm text-text">
+              {customer.email || "Email address not added"}
             </p>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={onEdit}
-          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark"
+          className="inline-flex w-fit items-center gap-2 border border-brand px-5 py-3 text-sm text-brand-dark transition hover:bg-brand hover:text-white"
         >
+          <Pencil size={15} strokeWidth={1.7} />
           Edit Profile
         </button>
       </div>

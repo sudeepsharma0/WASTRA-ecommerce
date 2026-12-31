@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MapPin, Plus, X, CheckCircle2 } from "lucide-react";
 import AccountSidebar from "../../components/account/AccountSidebar";
 import AddressCard from "../../components/account/AddressCard";
 import { getAddresses, saveAddresses } from "../../data/accountData";
@@ -10,6 +11,33 @@ const emptyAddress = {
   area: "",
   streetAddress: "",
 };
+
+const addressFields = [
+  {
+    label: "Recipient's Full Name",
+    name: "fullName",
+    placeholder: "Enter recipient's full name",
+    type: "text",
+  },
+  {
+    label: "Phone Number",
+    name: "phone",
+    placeholder: "e.g. 98XXXXXXXX",
+    type: "tel",
+  },
+  {
+    label: "City",
+    name: "city",
+    placeholder: "e.g. Kathmandu",
+    type: "text",
+  },
+  {
+    label: "Area / Locality",
+    name: "area",
+    placeholder: "e.g. New Baneshwor",
+    type: "text",
+  },
+];
 
 export default function AddressManagement() {
   const [addresses, setAddresses] = useState(() => getAddresses());
@@ -30,7 +58,7 @@ export default function AddressManagement() {
   };
 
   const handleAdd = () => {
-    setFormData(emptyAddress);
+    setFormData({ ...emptyAddress });
     setEditingId(null);
     setIsFormOpen(true);
     setMessage("");
@@ -38,11 +66,11 @@ export default function AddressManagement() {
 
   const handleEdit = (address) => {
     setFormData({
-      fullName: address.fullName,
-      phone: address.phone,
-      city: address.city,
-      area: address.area,
-      streetAddress: address.streetAddress,
+      fullName: address.fullName || "",
+      phone: address.phone || "",
+      city: address.city || "",
+      area: address.area || "",
+      streetAddress: address.streetAddress || "",
     });
 
     setEditingId(address.id);
@@ -92,14 +120,15 @@ export default function AddressManagement() {
     }
 
     updateAddresses(updatedAddresses);
+
     setIsFormOpen(false);
     setEditingId(null);
-    setFormData(emptyAddress);
+    setFormData({ ...emptyAddress });
 
     showMessage(
       editingId !== null
         ? "Address updated successfully."
-        : "Address added successfully.",
+        : "New address saved successfully.",
     );
   };
 
@@ -126,108 +155,106 @@ export default function AddressManagement() {
     }));
 
     updateAddresses(updatedAddresses);
-    showMessage("Default address updated successfully.");
+    showMessage("Default delivery address updated.");
   };
 
   const handleCancel = () => {
     setIsFormOpen(false);
     setEditingId(null);
-    setFormData(emptyAddress);
+    setFormData({ ...emptyAddress });
     setMessage("");
   };
 
   return (
-    <div className="min-h-screen bg-cream px-4 py-8 sm:px-6 lg:px-10">
+    <div className="min-h-screen bg-cream px-5 py-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8">
-          <p className="text-sm font-medium text-brand">WASTRA / My Account</p>
-
-          <h1 className="mt-2 font-heading text-3xl font-bold text-stone-800">
-            My Addresses
+        <header className="mb-10">
+          <h1 className="font-heading text-3xl font-medium text-brand-dark sm:text-4xl">
+            My Account
           </h1>
+        </header>
 
-          <p className="mt-2 text-sm text-stone-500">
-            Manage your delivery addresses.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-8 md:flex-row">
+        <div className="grid gap-10 md:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
           <AccountSidebar />
 
-          <main className="min-w-0 flex-1">
-            <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h2 className="font-heading text-xl font-semibold text-stone-800">
-                    Saved Addresses
-                  </h2>
+          <main className="min-w-0">
+            <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="font-heading text-2xl font-medium text-brand-dark">
+                  My Addresses
+                </h2>
 
-                  <p className="mt-1 text-sm text-stone-500">
-                    Add and manage the addresses used for your deliveries.
-                  </p>
-                </div>
+                <p className="mt-2 text-sm text-text">
+                  Manage the addresses used for your deliveries.
+                </p>
 
-                {!isFormOpen && (
-                  <button
-                    type="button"
-                    onClick={handleAdd}
-                    className="rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition hover:bg-brand-dark"
-                  >
-                    + Add New Address
-                  </button>
-                )}
+                <p className="mt-3 text-xs uppercase tracking-wider text-stone-500">
+                  {addresses.length}{" "}
+                  {addresses.length === 1 ? "Saved Address" : "Saved Addresses"}
+                </p>
               </div>
 
-              {message && !isFormOpen && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className={`mt-5 rounded-lg border p-3 text-sm ${
-                    messageType === "error"
-                      ? "border-red-200 bg-red-50 text-red-700"
-                      : "border-green-200 bg-green-50 text-green-700"
-                  }`}
+              {!isFormOpen && (
+                <button
+                  type="button"
+                  onClick={handleAdd}
+                  className="inline-flex w-fit items-center gap-2 bg-brand px-5 py-3 text-sm text-white transition hover:bg-brand-dark"
                 >
-                  {message}
-                </p>
+                  <Plus size={17} />
+                  Add New Address
+                </button>
               )}
+            </div>
 
-              {isFormOpen && (
-                <form
-                  onSubmit={handleSave}
-                  className="mt-6 rounded-xl border border-stone-200 bg-stone-50 p-5"
-                >
-                  <h3 className="font-heading text-lg font-semibold text-stone-800">
-                    {editingId !== null ? "Edit Address" : "Add New Address"}
-                  </h3>
+            {message && !isFormOpen && (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mb-6 flex items-center gap-2 border px-4 py-3 text-sm ${
+                  messageType === "error"
+                    ? "border-red-200 bg-red-50 text-red-700"
+                    : "border-green-200 bg-green-50 text-green-700"
+                }`}
+              >
+                <CheckCircle2 size={17} />
+                {message}
+              </div>
+            )}
 
-                  <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                    {[
-                      {
-                        label: "Full Name",
-                        name: "fullName",
-                        placeholder: "Enter recipient's name",
-                      },
-                      {
-                        label: "Phone Number",
-                        name: "phone",
-                        placeholder: "Enter phone number",
-                      },
-                      {
-                        label: "City",
-                        name: "city",
-                        placeholder: "e.g. Kathmandu",
-                      },
-                      {
-                        label: "Area",
-                        name: "area",
-                        placeholder: "e.g. Baneshwor",
-                      },
-                    ].map((field) => (
-                      <div key={field.name}>
+            {isFormOpen && (
+              <section className="mb-8 bg-white px-5 py-7 sm:px-8 sm:py-9">
+                <div className="mb-7 flex items-start justify-between gap-4 border-b border-sand pb-5">
+                  <div>
+                    <p className="mb-2 text-xs uppercase tracking-[0.18em] text-terracotta">
+                      Delivery details
+                    </p>
+
+                    <h3 className="font-heading text-2xl text-brand-dark">
+                      {editingId !== null ? "Edit Address" : "Add New Address"}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-text">
+                      Enter the details for your delivery destination.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCancel}
+                    aria-label="Close address form"
+                    className="p-2 text-stone-500 transition hover:text-brand-dark"
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+
+                <form onSubmit={handleSave} className="max-w-3xl">
+                  <div className="grid gap-x-7 sm:grid-cols-2">
+                    {addressFields.map((field) => (
+                      <div key={field.name} className="mb-6">
                         <label
                           htmlFor={field.name}
-                          className="mb-2 block text-sm font-medium text-stone-700"
+                          className="mb-2 block text-sm font-medium text-brand-dark"
                         >
                           {field.label}
                         </label>
@@ -235,22 +262,22 @@ export default function AddressManagement() {
                         <input
                           id={field.name}
                           name={field.name}
-                          type="text"
+                          type={field.type}
                           value={formData[field.name]}
                           onChange={handleInputChange}
                           placeholder={field.placeholder}
                           required
-                          className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand"
+                          className="w-full border border-sand bg-white px-4 py-3 text-sm text-brand-dark outline-none transition placeholder:text-stone-400 focus:border-brand"
                         />
                       </div>
                     ))}
 
-                    <div className="sm:col-span-2">
+                    <div className="mb-6 sm:col-span-2">
                       <label
                         htmlFor="streetAddress"
-                        className="mb-2 block text-sm font-medium text-stone-700"
+                        className="mb-2 block text-sm font-medium text-brand-dark"
                       >
-                        Street Address
+                        Street Address / House Details
                       </label>
 
                       <textarea
@@ -258,59 +285,86 @@ export default function AddressManagement() {
                         name="streetAddress"
                         value={formData.streetAddress}
                         onChange={handleInputChange}
-                        placeholder="House number, street name, landmark..."
-                        rows={3}
+                        placeholder="House number, street name, landmark or nearby location..."
+                        rows={4}
                         required
-                        className="w-full resize-y rounded-lg border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand"
+                        className="w-full resize-y border border-sand bg-white px-4 py-3 text-sm text-brand-dark outline-none transition placeholder:text-stone-400 focus:border-brand"
                       />
                     </div>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-3">
+                  <div className="flex flex-wrap gap-3 border-t border-sand pt-6">
                     <button
                       type="submit"
-                      className="rounded-lg bg-brand px-6 py-3 text-sm font-medium text-white transition hover:bg-brand-dark"
+                      className="bg-brand px-6 py-3 text-sm text-white transition hover:bg-brand-dark"
                     >
-                      {editingId !== null ? "Save Address" : "Add Address"}
+                      {editingId !== null ? "Save Changes" : "Save Address"}
                     </button>
 
                     <button
                       type="button"
                       onClick={handleCancel}
-                      className="rounded-lg border border-stone-300 px-6 py-3 text-sm font-medium text-stone-600 transition hover:bg-white"
+                      className="border border-sand px-6 py-3 text-sm text-brand-dark transition hover:bg-cream"
                     >
                       Cancel
                     </button>
                   </div>
                 </form>
-              )}
+              </section>
+            )}
 
-              <div className="mt-6 space-y-4">
-                {addresses.length === 0 && !isFormOpen && (
-                  <div className="rounded-xl border border-dashed border-stone-300 bg-stone-50 px-5 py-12 text-center">
-                    <p className="text-3xl">📍</p>
+            {!isFormOpen && addresses.length === 0 && (
+              <section className="bg-white px-6 py-16 text-center sm:py-20">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cream">
+                  <MapPin size={25} strokeWidth={1.4} className="text-brand" />
+                </div>
 
-                    <h3 className="mt-3 font-semibold text-stone-800">
-                      No addresses saved yet
-                    </h3>
+                <h3 className="mt-6 font-heading text-2xl text-brand-dark">
+                  No saved addresses
+                </h3>
 
-                    <p className="mt-2 text-sm text-stone-500">
-                      Add your first delivery address to get started.
-                    </p>
-                  </div>
-                )}
+                <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-text">
+                  Your delivery addresses will appear here once you add one.
+                  Save an address to make your next order easier.
+                </p>
 
-                {addresses.map((address) => (
-                  <AddressCard
-                    key={address.id}
-                    address={address}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
-                    onSetDefault={handleSetDefault}
-                  />
-                ))}
-              </div>
-            </section>
+                <button
+                  type="button"
+                  onClick={handleAdd}
+                  className="mt-7 bg-brand px-6 py-3 text-sm text-white transition hover:bg-brand-dark"
+                >
+                  Add Your First Address
+                </button>
+              </section>
+            )}
+
+            {!isFormOpen && addresses.length > 0 && (
+              <section className="space-y-4">
+                {addresses
+                  .filter((address) => address.isDefault)
+                  .map((address) => (
+                    <AddressCard
+                      key={address.id}
+                      address={address}
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                      onSetDefault={handleSetDefault}
+                    />
+                  ))}
+
+                {addresses
+                  .filter((address) => !address.isDefault)
+                  .map((address) => (
+                    <AddressCard
+                      key={address.id}
+                      address={address}
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                      onSetDefault={handleSetDefault}
+                    />
+                  ))}
+              </section>
+            )}
           </main>
         </div>
       </div>

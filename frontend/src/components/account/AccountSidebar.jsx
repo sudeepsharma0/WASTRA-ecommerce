@@ -1,40 +1,51 @@
 import { NavLink } from "react-router-dom";
+import { UserRound, MapPin, Settings } from "lucide-react";
 
 const menuItems = [
-  { name: "My Profile", path: "/account/profile", icon: "👤" },
-  { name: "My Addresses", path: "/account/addresses", icon: "📍" },
-  { name: "Account Settings", path: "/account/settings", icon: "⚙️" },
+  {
+    name: "My Profile",
+    path: "/account/profile",
+    icon: UserRound,
+  },
+  {
+    name: "My Addresses",
+    path: "/account/addresses",
+    icon: MapPin,
+  },
+  {
+    name: "Account Settings",
+    path: "/account/settings",
+    icon: Settings,
+  },
 ];
 
 export default function AccountSidebar() {
   return (
-    <aside className="w-full rounded-xl border border-stone-200 bg-white p-5 md:w-64">
-      <div className="mb-6 border-b border-stone-100 pb-5">
-        <p className="text-xs font-semibold uppercase tracking-widest text-stone-400">
-          My Account
-        </p>
-        <h2 className="mt-2 font-heading text-xl font-semibold text-stone-800">
-          Welcome Back!
-        </h2>
-      </div>
+    <aside className="w-full shrink-0 md:w-60">
+      <nav
+        aria-label="Account navigation"
+        className="flex gap-1 overflow-x-auto border-b border-sand pb-2 md:flex-col md:overflow-visible md:border-b-0 md:border-r md:pb-0 md:pr-5"
+      >
+        {menuItems.map((item) => {
+          const Icon = item.icon;
 
-      <nav className="space-y-2">
-        {menuItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
-                isActive
-                  ? "bg-brand text-white"
-                  : "text-stone-600 hover:bg-stone-100"
-              }`
-            }
-          >
-            <span>{item.icon}</span>
-            {item.name}
-          </NavLink>
-        ))}
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex shrink-0 items-center gap-3 border-b-2 px-4 py-3 text-sm transition-colors md:border-b-0 md:border-l-2 ${
+                  isActive
+                    ? "border-brand bg-cream font-medium text-brand-dark md:bg-cream"
+                    : "border-transparent text-text hover:bg-cream hover:text-brand-dark"
+                }`
+              }
+            >
+              <Icon size={18} strokeWidth={1.7} />
+              <span>{item.name}</span>
+            </NavLink>
+          );
+        })}
       </nav>
     </aside>
   );

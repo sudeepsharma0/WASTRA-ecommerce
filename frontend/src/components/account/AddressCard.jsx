@@ -1,3 +1,6 @@
+
+import { MapPin, Pencil, Trash2, Check } from "lucide-react";
+
 export default function AddressCard({
   address,
   onEdit,
@@ -5,53 +8,88 @@ export default function AddressCard({
   onSetDefault,
 }) {
   return (
-    <article className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-semibold text-stone-800">{address.fullName}</h3>
-
-            {address.isDefault && (
-              <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
-                Default Address
-              </span>
-            )}
+    <article
+      className={`border p-5 sm:p-6 ${
+        address.isDefault
+          ? "border-brand bg-cream/50"
+          : "border-sand bg-white"
+      }`}
+    >
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 gap-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-sand bg-white">
+            <MapPin size={19} strokeWidth={1.5} className="text-brand" />
           </div>
 
-          <p className="mt-2 text-sm text-stone-600">{address.phone}</p>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-3">
+              <h3 className="font-heading text-lg text-brand-dark">
+                {address.fullName}
+              </h3>
 
-          <p className="mt-3 text-sm leading-6 text-stone-600">
-            {address.streetAddress}, {address.area}, {address.city}
-          </p>
+              {address.isDefault && (
+                <span className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-brand">
+                  <Check size={13} />
+                  Default
+                </span>
+              )}
+            </div>
+
+            <p className="mt-2 text-sm text-text">
+              {address.phone}
+            </p>
+
+            <p className="mt-3 max-w-xl text-sm leading-7 text-text">
+              {[
+                address.streetAddress,
+                address.area,
+                address.city,
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </p>
+          </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex shrink-0 items-center gap-4 sm:justify-end">
           <button
             type="button"
             onClick={() => onEdit(address)}
-            className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 transition hover:border-brand hover:text-brand"
+            className="inline-flex items-center gap-1.5 text-sm text-brand-dark transition hover:text-terracotta"
           >
+            <Pencil size={14} />
             Edit
           </button>
 
           <button
             type="button"
-            onClick={() => onDelete(address.id)}
-            className="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+            onClick={() => {
+              if (
+                window.confirm(
+                  "Are you sure you want to delete this address?"
+                )
+              ) {
+                onDelete(address.id);
+              }
+            }}
+            className="inline-flex items-center gap-1.5 text-sm text-red-600 transition hover:text-red-800"
           >
+            <Trash2 size={14} />
             Delete
           </button>
         </div>
       </div>
 
       {!address.isDefault && (
-        <button
-          type="button"
-          onClick={() => onSetDefault(address.id)}
-          className="mt-5 text-sm font-medium text-brand underline-offset-4 hover:underline"
-        >
-          Set as default address
-        </button>
+        <div className="mt-5 border-t border-sand pt-4 sm:ml-14">
+          <button
+            type="button"
+            onClick={() => onSetDefault(address.id)}
+            className="text-sm font-medium text-brand underline-offset-4 transition hover:underline"
+          >
+            Set as default delivery address
+          </button>
+        </div>
       )}
     </article>
   );

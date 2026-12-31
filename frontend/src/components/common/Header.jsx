@@ -142,7 +142,7 @@ export default function Header() {
           <img
             src={vastraLogo}
             alt="VASTRA"
-            className="h-10 w-auto max-w-48 object-contain sm:h-11"
+            className="h-10 w-auto max-w-48 object-contain sm:h-14"
           />
         </Link>
 
