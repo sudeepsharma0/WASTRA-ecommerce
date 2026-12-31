@@ -1,29 +1,31 @@
 @import "tailwindcss";
 
-/* Team theme (matches main). Tailwind classes such as bg-brand use these. */
 @theme {
-  --color-brand: #7b502e;
-  --color-brand-dark: #6a4426;
-  --color-cream: #f9f6f1;
-  --color-sand: #efe6da;
+  --color-brand: #72513d;
+  --color-brand-dark: #3e2d24;
+  --color-cream: #faf7f0;
+  --color-sand: #ede2d2;
+  --color-terracotta: #986c54;
+  --color-burgundy: #854b49;
+  --color-text: #59483d;
+
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-alt: system-ui, sans-serif;
 }
 
 :root {
-  /* Homepage and Wishlist tokens. Colours and font match the team theme above,
-     so keep these values in sync with @theme. */
-  --color-bg: #f9f6f1;
+  /* Shared VASTRA theme */
+  --color-bg: #faf7f0;
   --color-surface: #ffffff;
-  --color-primary: #7b502e;
-  --color-primary-dark: #6a4426;
-  --color-hero-bg: #efe6da;
-  --color-text: #2b2118;
-  --color-text-muted: #7a6e63;
-  --color-accent: #b27a20;
+  --color-primary: #72513d;
+  --color-primary-dark: #3e2d24;
+  --color-hero-bg: #ede2d2;
+  --color-text: #59483d;
+  --color-text-muted: #8a796c;
+  --color-accent: #986c54;
   --color-danger: #d62828;
-  --color-border: #e6ddd2;
+  --color-border: #ede2d2;
 
   --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
   --container-width: 1200px;
